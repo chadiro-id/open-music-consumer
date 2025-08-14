@@ -13,7 +13,20 @@ class MailSender {
   }
 
   sendEmail(targetEmail, content) {
-    console.log(targetEmail, content);
+    const message = {
+      from: 'Open Music Apps',
+      to: targetEmail,
+      subject: 'Ekspor Daftar Putar',
+      text: 'Terlampir hasil dari ekspor daftar putar',
+      attachments: [
+        {
+          filename: 'playlist.json',
+          content,
+        },
+      ],
+    };
+
+    return this._transporter.sendMail(message);
   }
 }
 
